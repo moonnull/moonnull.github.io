@@ -316,3 +316,13 @@ nav.bar a.active{color:#fff;}
 /* profile: three cards side by side */
 .profile{grid-template-columns:repeat(3,1fr);}
 @media (max-width:900px){.profile{grid-template-columns:1fr;}}
+
+/* profile cards: stacked label/value with dividers (readability fix) */
+.profile{align-items:start;}
+.pcard{padding:30px 32px;}
+.pcard h4{margin:0 0 6px;}
+.pcard dl{display:block;margin:0;}
+.pcard dl dt{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.01em;
+  border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
+.pcard dl dt:first-of-type{border-top:0;padding-top:4px;margin-top:0;}
+.pcard dl dd{margin:5px 0 0;font-size:14.5px;line-height:1.62;color:var(--body);}
