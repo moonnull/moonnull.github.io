@@ -1,0 +1,157 @@
+/* moonnull — portfolio. Hand-written static site, no build step. */
+
+:root {
+  --paper:      #fbfaf7;
+  --ink:        #18181b;
+  --muted:      #5c5c66;
+  --faint:      #8a8a93;
+  --line:       #e6e3dc;
+  --line-soft:  #efede7;
+  --accent:     #27408b;        /* restrained ink-blue, used sparingly */
+  --accent-dim: #4a5a86;
+  --mark:       #f3f1ea;        /* code / metric background */
+  --body:       #2c2c31;
+  --max:        760px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---- type ---- */
+h1, h2, h3 { font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+}
+.eyebrow {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---- header ---- */
+header.top {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.top .wrap { padding-top: 76px; padding-bottom: 54px; }
+.name { font-size: 40px; margin: 0 0 6px; letter-spacing: -0.02em; }
+.name .en { color: var(--faint); font-weight: 400; font-size: 24px; margin-left: 10px; letter-spacing: 0; }
+.role { font-size: 16px; color: var(--muted); margin: 0 0 26px; }
+.role b { color: var(--ink); font-weight: 600; }
+.lede { font-size: 18px; color: var(--ink); margin: 0 0 30px; max-width: 62ch; }
+.meta-row {
+  display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+  font-size: 13.5px; color: var(--muted);
+}
+.meta-row .sep { color: var(--line); }
+.updated { color: var(--faint); }
+
+/* ---- sections ---- */
+section { padding: 52px 0; border-bottom: 1px solid var(--line-soft); }
+section:last-of-type { border-bottom: 0; }
+.sec-head { margin-bottom: 30px; }
+.sec-head h2 { font-size: 22px; margin: 6px 0 4px; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---- case list ---- */
+.case { padding: 26px 0; border-top: 1px solid var(--line-soft); }
+.case:first-of-type { border-top: 0; }
+.case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.case h3 { font-size: 17.5px; margin: 0; }
+.case .tag { color: var(--faint); white-space: nowrap; }
+.case .sub { color: var(--muted); font-size: 14.5px; margin: 4px 0 0; }
+.case .body { margin: 14px 0 0; color: var(--body); }
+.case .body p { margin: 0 0 10px; }
+.casebody { margin: 12px 0 0; color: var(--body); font-size: 15.5px; }
+.casebody b { font-weight: 600; }
+
+/* labelled rows: 문제 / 방법 / 검증 */
+.rows { margin: 14px 0 0; }
+.rows .r { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 7px 0; border-top: 1px dotted var(--line); }
+.rows .r:first-child { border-top: 0; }
+.rows .k { color: var(--accent-dim); font-size: 12px; padding-top: 3px; }
+.rows .v { margin: 0; color: var(--body); font-size: 15px; }
+
+/* scope / disclosure note under a case */
+.scope { margin: 12px 0 0; font-size: 13px; color: var(--faint);
+         border-left: 2px solid var(--line); padding: 2px 0 2px 12px; }
+
+/* metrics — restrained, inline, monospace numerals, no colored tiles */
+.metrics { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 16px 0 2px; }
+.metric { background: var(--mark); border: 1px solid var(--line); border-radius: 6px;
+          padding: 9px 13px; }
+.metric b { font-variant-numeric: tabular-nums; font-size: 17px; display: block; letter-spacing: -0.01em; }
+.metric span { font-size: 12px; color: var(--muted); }
+
+/* evidence figure */
+details.ev { margin: 16px 0 0; }
+details.ev > summary { cursor: pointer; font-size: 13px; color: var(--accent);
+                       list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+details.ev > summary::-webkit-details-marker { display: none; }
+details.ev > summary::before { content: "▸"; font-size: 10px; color: var(--faint); }
+details.ev[open] > summary::before { content: "▾"; }
+details.ev figure { margin: 14px 0 0; }
+details.ev img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; display: block; }
+details.ev figcaption { font-size: 12.5px; color: var(--faint); margin-top: 7px; }
+
+/* ---- simple two-column facts (experience / skills) ---- */
+.facts { display: grid; grid-template-columns: 150px 1fr; gap: 10px 20px; }
+.facts dt { color: var(--faint); font-size: 13px; }
+.facts dd { margin: 0; color: var(--body); font-size: 15px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 0; }
+.chip { font-size: 12.5px; color: var(--muted); background: var(--mark);
+        border: 1px solid var(--line); border-radius: 5px; padding: 4px 10px; }
+.chip.mono { letter-spacing: 0.01em; }
+
+.awards { margin: 0; padding: 0; list-style: none; }
+.awards li { display: grid; grid-template-columns: 86px 1fr; gap: 16px; padding: 8px 0;
+             border-top: 1px dotted var(--line); font-size: 15px; }
+.awards li:first-child { border-top: 0; }
+.awards .d { color: var(--faint); font-size: 13px; }
+
+/* ---- footer ---- */
+footer { padding: 46px 0 70px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--ink); border-bottom: 1px solid var(--line); }
+footer a:hover { text-decoration: none; border-color: var(--accent); }
+.disclosure { font-size: 13px; color: var(--faint); margin: 0 0 26px; line-height: 1.7; max-width: 64ch; }
+
+/* ---- responsive ---- */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .name { font-size: 32px; }
+  .name .en { display: block; margin: 6px 0 0; font-size: 18px; }
+  .rows .r, .facts, .awards li { grid-template-columns: 1fr; gap: 3px; }
+  .case-head { flex-direction: column; gap: 2px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#15161a; --ink:#e9e8e3; --muted:#a7a7b0; --faint:#7d7d87;
+    --line:#2c2d33; --line-soft:#232429; --accent:#9db4ef; --accent-dim:#9aa6c4;
+    --mark:#1d1e23; --body:#c7c7d0;
+  }
+  details.ev img, .metric { filter: none; }
+}
