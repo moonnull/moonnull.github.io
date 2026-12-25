@@ -142,7 +142,7 @@
       <div class="grid3">
         <div class="cardlet"><div class="t">보안관제 · SIEM</div><p>Splunk SPL·Lookup·대시보드로 관제 화면 구성, 반복 오탐은 규칙 변경 없이 검색 단계 Lookup으로 처리. NAC 이벤트는 IP·MAC 이력과 함께 추적. 안랩 SOAR 수동 상황등록 체계 구성, EML 플레이북 구현·시험 완료(운영 적용 전).</p></div>
         <div class="cardlet"><div class="t">네트워크·서버 운영</div><p>Cisco·H3C·HP·Juniper에서 VLAN·ACL·라우팅 설정·운영. OSPF 장애·L2 루핑·VLAN 오류가 겹친 상황을 원인까지 추적해 복구. Solaris·CentOS 운영, JEUS JVM 모니터링 구성, 시스템 파일 삭제 장애를 백업으로 복원.</p></div>
-        <div class="cardlet"><div class="t">책임 있는 완결 — Log4Shell</div><p>Log4Shell(CVE-2021-44228, 2021.12 공개) 대응. 망분리로 외부 스캐너를 쓸 수 없어 Log4j 사용 자산을 찾는 내부 점검 스크립트(취약 jar·<code>${jndi:</code> 로그 패턴 탐색)를 직접 작성. 공개 직후 약 <b>2일</b> 내 영향 자산 전수조사와 1차 완화(JndiLookup 클래스 제거·<code>formatMsgNoLookups</code> 적용)를 끝내고, 이후 버전 업그레이드 이행을 점검해 단말 100대 패치 누락률 <b>50%→10%</b>.</p></div>
+        <div class="cardlet"><div class="t">책임 있는 완결 — Log4Shell</div><p>Log4Shell(CVE-2021-44228, 2021.12 공개) <b>대응·조치</b>. 취약점 분석이 아니라, 공개된 대응 권고에 따라 망분리 환경에서 Log4j 사용 자산을 찾는 내부 점검 스크립트를 직접 작성한 운영 대응. 공개 직후 약 <b>2일</b> 내 영향 자산 전수조사와 권고된 1차 완화(JndiLookup 제거·<code>formatMsgNoLookups</code>)를 적용하고, 이후 버전 업그레이드 이행을 점검해 단말 100대 패치 누락률 <b>50%→10%</b>.</p></div>
       </div>
     </div>
     <div class="sub reveal">
