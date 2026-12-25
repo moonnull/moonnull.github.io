@@ -6,22 +6,24 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <title>서현수 · 보안 연구자</title>
 <meta name="description" content="시스템·커널 보안 연구자 서현수. Linux 커널·eBPF·TEE·부트로더·VM 분석과 5년 네트워크 운영 경험. 분석한 것과 실제로 검증한 것을 구분해 기록합니다." />
-<meta name="theme-color" content="#0f1a2e" />
+<meta name="theme-color" content="#0e1830" />
 <meta property="og:title" content="서현수 · 보안 연구자" />
 <meta property="og:description" content="시스템·커널 보안 연구. 분석한 것과 검증한 것을 구분해 기록합니다." />
 <meta property="og:type" content="website" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
 <nav class="bar">
   <div class="wrap">
-    <span class="brand">서현수</span>
+    <span class="brand">서현수<small>Security Researcher</small></span>
     <div class="links">
       <a href="#security">보안 연구</a>
       <a href="#engineering">엔지니어링</a>
       <a href="#career">경력</a>
-      <a href="#method">분석 방식</a>
+      <a href="#other">그 외</a>
       <a href="#profile">프로필</a>
     </div>
   </div>
@@ -30,14 +32,14 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="wrap">
-    <p class="kicker mono">SECURITY RESEARCHER · SYSTEM &amp; KERNEL SECURITY</p>
-    <h1>Security Researcher<span class="dot">.</span></h1>
-    <p class="ko">서현수 · Seo Hyun-soo</p>
-    <p class="lede">
+    <p class="kicker mono reveal">SECURITY RESEARCHER · SYSTEM &amp; KERNEL SECURITY</p>
+    <h1 class="reveal" style="--d:.05s">Security Researcher<span class="dot">.</span></h1>
+    <p class="ko reveal" style="--d:.1s">서현수<small>Seo Hyun-soo</small></p>
+    <p class="lede reveal" style="--d:.16s">
       Linux 커널 · eBPF · TEE · 부트로더 · 가상머신을 분석합니다. 그 전에 5년간 실운영 네트워크를 지켰습니다.
       분석에서는 정적 분석으로 짚은 것, 동적으로 재현한 것, 실제 제품에서 확인한 것을 같은 결과로 묶지 않고 나눠서 기록합니다.
     </p>
-    <div class="meta">
+    <div class="meta reveal" style="--d:.22s">
       <a href="https://github.com/moonnull">github.com/moonnull</a>
       <span class="sep">·</span>
       <a href="mailto:hl5uacjj@gmail.com">hl5uacjj@gmail.com</a>
@@ -57,10 +59,30 @@
   </div>
 </div>
 
+<!-- ============ SIGNATURE: COMMON VERIFICATION PIPELINE ============ -->
+<section class="band-dark" id="approach">
+  <div class="wrap">
+    <p class="eyebrow light reveal">How I verify</p>
+    <h2 class="light reveal" style="--d:.05s">하나의 공통 절차로 검증합니다</h2>
+    <div class="pipe">
+      <div class="node reveal" style="--d:.04s"><span class="k">01</span><b>가설</b><small>공격 표면 · 객체 수명 가정</small></div>
+      <div class="arr reveal" style="--d:.08s"></div>
+      <div class="node reveal" style="--d:.12s"><span class="k">02</span><b>정적 분석</b><small>Ghidra · 커널 소스</small></div>
+      <div class="arr reveal" style="--d:.16s"></div>
+      <div class="node reveal" style="--d:.2s"><span class="k">03</span><b>동적 검증</b><small>GDB · QEMU</small></div>
+      <div class="arr reveal" style="--d:.24s"></div>
+      <div class="node reveal" style="--d:.28s"><span class="k">04</span><b>로컬 재현</b><small>PoC 실행 로그</small></div>
+      <div class="arr reveal" style="--d:.32s"></div>
+      <div class="node hl reveal" style="--d:.36s"><span class="k">05</span><b>원격 재현</b><small>인스턴스에서 성공한 것만 기록</small></div>
+    </div>
+    <p class="note reveal" style="--d:.1s">정적으로 짚은 것 · 동적으로 재현한 것 · 실제 제품에서 확인한 것을 같은 결과로 묶지 않습니다. 로컬·원격 모두 재현된 것만 "성공"으로 적습니다.</p>
+  </div>
+</section>
+
 <!-- ============ SECURITY RESEARCH ============ -->
 <section id="security">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Security research</p>
       <h2>보안 연구</h2>
       <p>공개 CVE 재현, eBPF 검증기 결함, 커널·TEE·VM CTF와 책임공개. 각 사례마다 어디까지 검증했는지 메타 정보와 함께 적었습니다.</p>
@@ -69,13 +91,13 @@
     <!-- 01 aeBPF -->
     <article class="proj" id="p-aebpf">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 01</p>
           <h3>aeBPF — eBPF verifier의 scalar ID 비교 누락</h3>
           <div class="tags"><span>#eBPF</span><span>#Verifier</span><span>#ARM64</span><span>#Kernel</span></div>
           <p class="intro">verifier가 서로 다른 두 실행 경로를 같다고 판단해 상태를 병합(pruning)하는 로직에서, 그 판단 근거가 되어야 할 scalar ID 비교 자체가 빠져 있는 결함을 분석했습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>유형</dt><dd>CTF · eBPF verifier</dd>
             <dt>대상</dt><dd>Linux ARM64 커스텀 커널</dd>
@@ -84,17 +106,18 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <h4>결함 지점 특정 · 검증</h4>
         <p>Ghidra로 <code>regsafe</code> 경로를 정적 분석해 scalar ID 비교가 누락된 지점을 특정하고, GDB로 런타임에서 그 지점을 재현해 검증했습니다. 힙 유출 → 인접 객체 손상 → 임의 커널 읽기/쓰기로 이어지는 체인을 재구성했습니다.</p>
         <p>탐지·완화로는 scalar ID를 반영한 state-equivalence 검사와 비특권 BPF 제한을 정리했습니다.</p>
       </div>
-      <p class="scope">전체 익스플로잇 코드·실제 플래그는 대회 규정상 비공개. 원인 분석·검증 기록·완화 권고만 공개합니다.</p>
-      <details class="ev">
-        <summary>증거 — 정적 분석(Ghidra) · 동적 검증(GDB)</summary>
+      <p class="scope reveal">전체 익스플로잇 코드·실제 플래그는 대회 규정상 비공개. 원인 분석·검증 기록·완화 권고만 공개합니다.</p>
+      <details class="ev reveal">
+        <summary>증거 — 정적 분석(Ghidra) · 동적 검증(GDB) · 로컬 재현</summary>
         <div class="evgrid">
-          <figure><img src="./img/aebpf-ghidra.jpg" alt="aeBPF Ghidra" loading="lazy" /><figcaption>regsafe 경로에서 scalar ID 비교 누락 지점 특정</figcaption></figure>
-          <figure><img src="./img/aebpf-gdb.jpg" alt="aeBPF GDB" loading="lazy" /><figcaption>특정 지점을 런타임에서 재현해 검증</figcaption></figure>
+          <figure><img src="./img/aebpf-ghidra.jpg" alt="aeBPF Ghidra regsafe" loading="lazy" /><figcaption>regsafe 경로의 디컴파일 — scalar ID 비교가 빠진 지점 (Ghidra)</figcaption></figure>
+          <figure><img src="./img/aebpf-gdb.jpg" alt="aeBPF GDB id mismatch" loading="lazy" /><figcaption>서로 다른 ID의 scalar 상태가 같다고 병합되는 순간 (GDB)</figcaption></figure>
+          <figure><img src="./img/aebpf-result.jpg" alt="aeBPF local result" loading="lazy" /><figcaption>credentials patched: uid=0 — 로컬 재현 (플래그 마스킹)</figcaption></figure>
         </div>
       </details>
     </article>
@@ -102,13 +125,13 @@
     <!-- 02 RingofIO -->
     <article class="proj" id="p-ringofio">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 02</p>
           <h3>RingofIO — io_uring POLLFREE use-after-free</h3>
           <div class="tags"><span>#io_uring</span><span>#UAF</span><span>#CVE-2022-3176</span></div>
           <p class="intro">io_uring의 POLLFREE 처리에서 객체가 해제된 뒤에도 참조가 남는 use-after-free. 공식 문서만으로는 수명 관리가 그려지지 않아 해제 경로를 직접 추적했습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>유형</dt><dd>CTF · io_uring UAF</dd>
             <dt>대상</dt><dd>Linux ARM64 · DreamHack</dd>
@@ -117,16 +140,18 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <h4>힙 유출부터 재설계 · 원격 검증</h4>
         <p>정적 분석에서 짚은 지점을 GDB로 재현하고, 알려진 스택 포인터 유출 경로가 막힌 조건에서 ring-buffer 힙 유출부터 새로 설계했습니다. 임의 읽기/쓰기와 자격증명 패치까지 재구성해 원격 인스턴스에서 권한 상승을 확인했습니다(플래그 마스킹).</p>
         <p>로컬에서 되는 것과 원격 환경(타이밍·레이아웃)에서 되는 것을 각각 기록했습니다.</p>
       </div>
-      <p class="scope">세부 원인·전체 체인은 대회 규정상 비공개.</p>
-      <details class="ev">
-        <summary>증거 — 원격 인스턴스 권한 상승</summary>
+      <p class="scope reveal">세부 원인·전체 체인은 대회 규정상 비공개.</p>
+      <details class="ev reveal">
+        <summary>증거 — 정적 분석(Ghidra) · 동적 검증(GDB) · 로컬 재현</summary>
         <div class="evgrid">
-          <figure><img src="./img/ringofio-gdb.jpg" alt="RingofIO 검증" loading="lazy" /><figcaption>권한 상승까지 원격 인스턴스에서 성공 (플래그 마스킹)</figcaption></figure>
+          <figure><img src="./img/ringofio-ghidra.jpg" alt="RingofIO Ghidra pollfree" loading="lazy" /><figcaption>io_poll_wake의 POLLFREE 처리 경로 (Ghidra)</figcaption></figure>
+          <figure><img src="./img/ringofio-gdb.jpg" alt="RingofIO GDB kfree" loading="lazy" /><figcaption>해제된 객체를 가리키는 kfree · 동일 객체 재참조 확인 (GDB)</figcaption></figure>
+          <figure><img src="./img/ringofio-result.jpg" alt="RingofIO local root" loading="lazy" /><figcaption>uid=0(root) 획득 — 로컬 재현 (플래그 마스킹)</figcaption></figure>
         </div>
       </details>
     </article>
@@ -134,13 +159,13 @@
     <!-- 03 CVE-2022-2590 -->
     <article class="proj" id="p-cve">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 03</p>
           <h3>CVE-2022-2590 — shmem/tmpfs 레이스 컨디션 재현 분석</h3>
           <div class="tags"><span>#Linux</span><span>#shmem</span><span>#RaceCondition</span></div>
           <p class="intro">userfaultfd 등록과 shmem 페이지 폴트 처리 사이의 경쟁 조건으로 읽기 전용 공유 페이지가 변조될 수 있는 공개 CVE. 패치 커밋 하나만으로 완전히 막혔다고 보기엔 근거가 부족했습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>유형</dt><dd>공개 CVE 재현</dd>
             <dt>대상</dt><dd>Linux shmem/tmpfs</dd>
@@ -149,14 +174,14 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <h4>조건식 재분석 · PoC 재작성</h4>
         <p><code>can_follow_write_pte</code>의 FOLL_FORCE·FOLL_COW·pte_dirty 조건을 커널 소스에서 다시 펼쳐 분석하고, 공개 reproducer를 pthread 기반 레이스로 재작성해 재현했습니다. PoC 실행 로그로 읽기 전용 공유 페이지의 변조를 직접 확인했습니다. (Ghidra·syzkaller 미사용)</p>
       </div>
-      <details class="ev">
+      <details class="ev reveal">
         <summary>증거 — PoC 실행 로그</summary>
         <div class="evgrid">
-          <figure><img src="./img/cve-poc.jpg" alt="CVE-2022-2590 PoC" loading="lazy" /><figcaption>UFFD 등록 → race 유발 → 읽기 전용 페이지 변조 확인</figcaption></figure>
+          <figure><img src="./img/cve-poc.jpg" alt="CVE-2022-2590 PoC" loading="lazy" /><figcaption>userfaultfd 등록 → race → 읽기 전용 공유 페이지 내용이 'asdf' → 'AAAA'로 변조됨</figcaption></figure>
         </div>
       </details>
     </article>
@@ -164,13 +189,13 @@
     <!-- 04 CTF group -->
     <article class="proj" id="p-ctf">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 04</p>
           <h3>커널 · TEE · VM — CTF 3건</h3>
           <div class="tags"><span>#OP-TEE</span><span>#UEFI</span><span>#VM-Escape</span></div>
           <p class="intro">공통 절차: 가설 → Ghidra 정적 분석 → GDB/QEMU 동적 검증 → 로컬·원격 모두 재현된 것만 성공으로 기록. 상용 제품에 적용되는 결과로 확대하지 않습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>유형</dt><dd>CTF (OP-TEE · UEFI · Custom VM)</dd>
             <dt>검증</dt><dd>원격 인스턴스 재현 완료</dd>
@@ -178,19 +203,20 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <div class="grid3">
-          <div class="cardlet"><div class="t">TEETEE · OP-TEE</div><p>TA↔Normal World 공유 메모리의 HMAC 커밋 경로와 TA 내부 키 보호 경계를 분석(TOCTOU). 복호화까지 원격 검증.</p></div>
-          <div class="cardlet"><div class="t">Thor · UEFI(AArch64)</div><p>Odin/Thor 프로토콜 상태 머신을 서명 검증 경로 포함해 정리. 보호 파티션 접근까지 원격 검증.</p></div>
-          <div class="cardlet"><div class="t">MTaquitous · Custom VM</div><p>메모리 태깅 모사 VM의 게스트/호스트 격리를 분석. 호스트 쓰기 프리미티브 확인, 게스트→호스트 영향까지 원격 검증.</p></div>
+          <div class="cardlet" style="--d:.04s"><div class="t">TEETEE · OP-TEE</div><p>TA↔Normal World 공유 메모리의 HMAC 커밋 경로와 TA 내부 키 보호 경계를 분석(TOCTOU). 복호화까지 원격 검증.</p></div>
+          <div class="cardlet" style="--d:.1s"><div class="t">Thor · UEFI(AArch64)</div><p>Odin/Thor 프로토콜 상태 머신을 서명 검증 경로 포함해 정리. 보호 파티션 접근까지 원격 검증.</p></div>
+          <div class="cardlet" style="--d:.16s"><div class="t">MTaquitous · Custom VM</div><p>메모리 태깅 모사 VM의 게스트/호스트 격리를 분석. 호스트 쓰기 프리미티브 확인, 게스트→호스트 영향까지 원격 검증.</p></div>
         </div>
       </div>
-      <details class="ev">
+      <details class="ev reveal">
         <summary>증거 — 정적 분석 화면</summary>
         <div class="evgrid">
-          <figure><img src="./img/teetee-ghidra.jpg" alt="TEETEE" loading="lazy" /><figcaption>TEETEE — 공유 메모리 커밋 경로</figcaption></figure>
-          <figure><img src="./img/thor-ghidra.jpg" alt="Thor" loading="lazy" /><figcaption>Thor — 프로토콜 상태 머신</figcaption></figure>
-          <figure><img src="./img/mtaquitous-ghidra.jpg" alt="MTaquitous" loading="lazy" /><figcaption>MTaquitous — 격리 분석</figcaption></figure>
+          <figure><img src="./img/teetee-ghidra.jpg" alt="TEETEE Ghidra" loading="lazy" /><figcaption>TEETEE — 공유 메모리 HMAC 커밋 경로 (Ghidra)</figcaption></figure>
+          <figure><img src="./img/thor-ghidra.jpg" alt="Thor Ghidra" loading="lazy" /><figcaption>Thor — 덤프 요청 핸들러 상태 처리 (Ghidra)</figcaption></figure>
+          <figure><img src="./img/mtaquitous-ghidra.jpg" alt="MTaquitous Ghidra" loading="lazy" /><figcaption>MTaquitous — 게스트 쓰기 → 호스트 물리페이지 (Ghidra)</figcaption></figure>
+          <figure><img src="./img/mtaquitous-gdb.jpg" alt="MTaquitous GDB" loading="lazy" /><figcaption>MTaquitous — PTE 재매핑으로 stale 페이지 재사용 (GDB)</figcaption></figure>
         </div>
       </details>
     </article>
@@ -198,24 +224,24 @@
     <!-- 05 Bug bounty -->
     <article class="proj" id="p-bb">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 05</p>
           <h3>버그 바운티 · 책임공개 (진행 중)</h3>
           <div class="tags"><span>#SMR</span><span>#HackerOne</span><span>#CoordinatedDisclosure</span></div>
           <p class="intro">공개 권한은 연구자가 아닌 프로그램에 있다고 보고, 플래그·대상·정확한 버전은 적지 않고 진행 단계만 표시합니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>프로그램</dt><dd>Samsung Mobile Security Rewards · Nintendo(HackerOne)</dd>
             <dt>상태</dt><dd>책임공개 절차 진행 중 / 일부 이관·음성 결과</dd>
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <div class="grid3">
-          <div class="cardlet"><div class="t">Samsung · Android/Kernel</div><p>Galaxy 실기기에서 화면 잠금·저장 데이터 보호 기능의 상태 변화를 확인해 제보. 보안 영향 없음으로 판정되어 개발팀 이관. DDAR 커널 모듈 분석은 QEMU에서 별도 진행 중(인가된 연구 범위).</p></div>
-          <div class="cardlet"><div class="t">Nintendo · Switch</div><p>Switch 펌웨어 시스템 모듈을 ARM64 수준에서 분석하고 입력 경계 가설을 오프라인 실행 모델과 대조. 비공개 예비 보고서 작성 완료, 책임공개 절차 진행 중.</p></div>
-          <div class="cardlet"><div class="t">MKV 파서 · 오프라인 검증</div><p>SM-S948B(Android 17) 펌웨어 파서를 ARM64 하네스로 7개 캠페인·7,000건 결정적 변형 입력 시험. 비정상 종료·시간 초과 없음 — <b>취약점 미확인 음성 결과</b>로 기록.</p></div>
+          <div class="cardlet" style="--d:.04s"><div class="t">Samsung · Android/Kernel</div><p>Galaxy 실기기에서 화면 잠금·저장 데이터 보호 기능의 상태 변화를 확인해 제보. 보안 영향 없음으로 판정되어 개발팀 이관. DDAR 커널 모듈 분석은 QEMU에서 별도 진행 중(인가된 연구 범위).</p></div>
+          <div class="cardlet" style="--d:.1s"><div class="t">Nintendo · Switch</div><p>Switch 펌웨어 시스템 모듈을 ARM64 수준에서 분석하고 입력 경계 가설을 오프라인 실행 모델과 대조. 비공개 예비 보고서 작성 완료, 책임공개 절차 진행 중.</p></div>
+          <div class="cardlet" style="--d:.16s"><div class="t">MKV 파서 · 오프라인 검증</div><p>SM-S948B(Android 17) 펌웨어 파서를 ARM64 하네스로 7개 캠페인·7,000건 결정적 변형 입력 시험. 비정상 종료·시간 초과 없음 — <b>취약점 미확인 음성 결과</b>로 기록.</p></div>
         </div>
       </div>
     </article>
@@ -223,13 +249,13 @@
     <!-- 06 Hardware -->
     <article class="proj" id="p-hw">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">PROJECT 06</p>
           <h3>부트 체인 · 다중 아키텍처 리버싱</h3>
           <div class="tags"><span>#JTAG</span><span>#MIPS</span><span>#Firmware</span><span>#Windows</span></div>
           <p class="intro">H4C 리버싱·하드웨어해킹 트랙(ELITE 수료 · 심사·출제 참여). 부트ROM부터 Windows 내부 구조까지 다중 레이어로 검증했습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>부트체인</dt><dd>bootROM → FLASH/eMMC/NAND → U-Boot → 커널</dd>
             <dt>인터페이스</dt><dd>JTAG(OpenOCD·UrJTAG) · UART</dd>
@@ -237,15 +263,15 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <div class="grid3">
-          <div class="cardlet"><div class="t">MIPS 리버싱</div><p>MIPS O32 호출 규약 수준의 임포트·스택 프레임 분석(Ghidra), QEMU 구동 후 ROP 구성. IoT 라우터(lwIP) HNAP 길이 미검증 strcpy → 스택 오버플로 공개 CVE 재현.</p></div>
-          <div class="cardlet"><div class="t">Windows 리버싱</div><p>Nt/Zw 네이티브 API 경로, API 후킹(Inline·IAT·EAT)·Reflective DLL Injection·프로세스 할로잉을 x64dbg로 분석·구현.</p></div>
-          <div class="cardlet"><div class="t">임베디드 공통 계층</div><p>선내 OT 장비·IACS UR E26·E27 선박 임베디드 시스템과 동일 계층(MCU·부트체인·시리얼·네트워크 스택).</p></div>
+          <div class="cardlet" style="--d:.04s"><div class="t">MIPS 리버싱</div><p>MIPS O32 호출 규약 수준의 임포트·스택 프레임 분석(Ghidra), QEMU 구동 후 ROP 구성. IoT 라우터(lwIP) HNAP 길이 미검증 strcpy → 스택 오버플로 공개 CVE 재현.</p></div>
+          <div class="cardlet" style="--d:.1s"><div class="t">Windows 리버싱</div><p>Nt/Zw 네이티브 API 경로, API 후킹(Inline·IAT·EAT)·Reflective DLL Injection·프로세스 할로잉을 x64dbg로 분석·구현.</p></div>
+          <div class="cardlet" style="--d:.16s"><div class="t">임베디드 공통 계층</div><p>선내 OT 장비·IACS UR E26·E27 선박 임베디드 시스템과 동일 계층(MCU·부트체인·시리얼·네트워크 스택).</p></div>
         </div>
       </div>
-      <p class="scope">상세 자료는 면접 시 제공.</p>
-      <details class="ev">
+      <p class="scope reveal">상세 자료는 면접 시 제공.</p>
+      <details class="ev reveal">
         <summary>증거 — MIPS · Windows 리버싱 화면</summary>
         <div class="evgrid">
           <figure><img src="./img/hw-ghidra-mips.jpg" alt="MIPS Ghidra" loading="lazy" /><figcaption>MIPS 임포트·스택 프레임 분석 (Ghidra)</figcaption></figure>
@@ -260,21 +286,21 @@
 <!-- ============ ENGINEERING ============ -->
 <section class="alt" id="engineering">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Engineering</p>
       <h2>R&amp;D · 서비스 개발</h2>
       <p>표본과 조건을 붙여 수치를 제시하고, 확인하지 못한 범위는 분리해 적었습니다.</p>
     </div>
 
-    <article class="proj">
+    <article class="proj" style="--pa:#2b6f93">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">OCR R&amp;D</p>
           <h3>거래명세서 OCR 기반 자재 입고 자동화</h3>
           <div class="tags"><span>#OCR</span><span>#PaddleOCR</span><span>#FastAPI</span></div>
           <p class="intro">납품업체마다 언어·열 순서·항목명이 다른 거래명세서에서 공급업체·품목·규격·수량·날짜를 추출하고, 사람이 확인할 부분을 표시하는 문서 처리 흐름을 만들었습니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>기간</dt><dd>2025</dd>
             <dt>역할</dt><dd>팀 R&amp;D · 인식·검토 단계</dd>
@@ -283,7 +309,7 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <h4>정확도 · 신뢰도 보정</h4>
         <div class="metrics">
           <div class="metric"><b>96.3%</b><span>실제 거래명세서 사진 4건 · 163항목</span></div>
@@ -292,28 +318,28 @@
           <div class="metric"><b>0.029 <span class="arw">→</span> 0.004</b><span>신뢰도 보정 오차(ECE)</span></div>
         </div>
       </div>
-      <p class="scope">팀 R&amp;D(잘되겠조). 실제 문서 표본이 작아 현장 성능으로 일반화할 수 없고, ERP/MES 연동·입고 정보 생성은 미완료. 수치는 저장소 평가 기록 기준.</p>
-      <details class="ev">
+      <p class="scope reveal">팀 R&amp;D(잘되겠조). 실제 문서 표본이 작아 현장 성능으로 일반화할 수 없고, ERP/MES 연동·입고 정보 생성은 미완료. 수치는 저장소 평가 기록 기준.</p>
+      <details class="ev reveal">
         <summary>증거 — 인식 결과 검토 화면</summary>
         <div class="evgrid">
           <figure><img src="./img/ocr-sample.jpg" alt="OCR 결과" loading="lazy" /><figcaption>원본 위 인식 위치·추출값 표시, 검토 대상 강조</figcaption></figure>
         </div>
       </details>
-      <details class="acc">
+      <details class="acc reveal">
         <summary>세부 — 처리 흐름</summary>
         <div class="inner">이미지·다중 페이지 PDF를 받아 원근·기울기·방향을 보정한 뒤 OCR을 실행하고, 머리글·표 항목을 업체·품목 마스터와 대조해 표기를 표준화합니다. 수량×단가와 금액 불일치, 낮은 신뢰도, 숫자 인식 실패를 검토 대상으로 표시하고, 사람이 수정·재검증한 결과를 JSON으로 내려받게 했습니다. 영수증 파인튜닝 모델 v7은 적용 판정(gate)을 통과했으나 사람 검토가 남아 선택 기능으로 둡니다.</div>
       </details>
     </article>
 
-    <article class="proj">
+    <article class="proj" style="--pa:#5a4bd6">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">Service</p>
           <h3>동아리 운영 서비스 — 백엔드 · 프론트엔드</h3>
           <div class="tags"><span>#FastAPI</span><span>#Next.js</span><span>#PostgreSQL</span></div>
           <p class="intro">회원 승인, 게시판·공지, 과제 제출, 일정·알림을 한 서비스로. 역할(MEMBER·MENTOR·ADMIN)별 권한과 과제 공개 범위·제출 마감에 따른 열람 권한을 서버에서 처리합니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>기간</dt><dd>2024 – 2026</dd>
             <dt>역할</dt><dd>팀 개발 (백엔드·프론트)</dd>
@@ -322,25 +348,25 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <h4>자동화 테스트 · CI</h4>
         <div class="metrics">
           <div class="metric"><b>124</b><span>백엔드 테스트 함수 · 16파일 (pytest · CI)</span></div>
           <div class="metric"><b>120</b><span>프론트 테스트 케이스 · 17파일 (vitest · CI)</span></div>
         </div>
       </div>
-      <p class="scope">세션 무효화와 민감한 변경 시 재인증을 검사하는 테스트가 있고, CI에서 테스트·DB 마이그레이션 왕복을 확인합니다. 실제 배포 환경의 전체 사용자 흐름을 이 테스트만으로 검증했다고 주장하지 않습니다.</p>
+      <p class="scope reveal">세션 무효화와 민감한 변경 시 재인증을 검사하는 테스트가 있고, CI에서 테스트·DB 마이그레이션 왕복을 확인합니다. 실제 배포 환경의 전체 사용자 흐름을 이 테스트만으로 검증했다고 주장하지 않습니다.</p>
     </article>
 
-    <article class="proj">
+    <article class="proj" style="--pa:#1f8a6d">
       <div class="proj-head">
-        <div>
+        <div class="reveal">
           <p class="num">Computer Vision</p>
           <h3>한글 필기 인식 — 분류기 비교</h3>
           <div class="tags"><span>#ComputerVision</span><span>#NumPy</span><span>#PE92</span></div>
           <p class="intro">PE92 실제 손글씨 50종을 학습 3,476 · 검증 697 · 시험 350장으로 나눠 kNN·SVM·MLP를 처음부터 학습해 비교했습니다. 순전파·역전파·가중치 갱신을 직접 구현한 NumPy MLP도 포함합니다.</p>
         </div>
-        <aside class="metabox">
+        <aside class="metabox reveal" style="--d:.08s">
           <dl>
             <dt>유형</dt><dd>개인 실험</dd>
             <dt>데이터</dt><dd>PE92 50종 · 분리된 시험 세트</dd>
@@ -348,13 +374,13 @@
           </dl>
         </aside>
       </div>
-      <div class="sub">
+      <div class="sub reveal">
         <div class="metrics">
           <div class="metric"><b>91.43%</b><span>HOG + 선형 SVM (320/350)</span></div>
           <div class="metric"><b>90.57%</b><span>직접 구현 NumPy MLP (317/350)</span></div>
         </div>
       </div>
-      <p class="scope">평가 범위는 해당 50종의 분리된 시험 이미지이며, 필기자 독립 분할·실제 촬영 사진 성능은 확인되지 않았습니다.</p>
+      <p class="scope reveal">평가 범위는 해당 50종의 분리된 시험 이미지이며, 필기자 독립 분할·실제 촬영 사진 성능은 확인되지 않았습니다.</p>
     </article>
   </div>
 </section>
@@ -362,41 +388,54 @@
 <!-- ============ CAREER ============ -->
 <section id="career">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Operations</p>
       <h2>실무 경력 — 대한민국 해군 (2020.09 – 2025.09)</h2>
       <p>C4I · 보안/암호/위성통신 장비 운영, 서버·네트워크 운영과 보안 점검.</p>
     </div>
-    <article class="proj" style="border-top:0;padding-top:0">
-      <div class="metrics">
-        <div class="metric"><b>1,140</b><span>취약점 식별 (누적)</span></div>
-        <div class="metric"><b>87.8%</b><span>조치율 1,001/1,140 (이행점검 기준)</span></div>
-        <div class="metric"><b>2일</b><span>Log4Shell 전수조사·조치 완료</span></div>
+    <div class="metrics reveal">
+      <div class="metric"><b>1,140</b><span>취약점 식별 (누적)</span></div>
+      <div class="metric"><b>87.8%</b><span>조치율 1,001/1,140 (이행점검 기준)</span></div>
+      <div class="metric"><b>2일</b><span>Log4Shell 전수조사·조치 완료</span></div>
+    </div>
+
+    <div class="sub reveal">
+      <h4>취약점 관리 — 최초 점검부터 이행점검까지</h4>
+      <div class="track">
+        <div class="step" style="--d:.03s"><b>식별</b><small>점검·스캔</small></div>
+        <div class="arr"></div>
+        <div class="step" style="--d:.09s"><b>분류</b><small>위험도·업무영향</small></div>
+        <div class="arr"></div>
+        <div class="step" style="--d:.15s"><b>연간 계획</b><small>담당부서 협의</small></div>
+        <div class="arr"></div>
+        <div class="step" style="--d:.21s"><b>조치</b><small>부서별 이행</small></div>
+        <div class="arr"></div>
+        <div class="step goal" style="--d:.27s"><b>이행점검</b><small>약 1년 후 해소 확인</small></div>
       </div>
-      <div class="sub">
-        <div class="grid3">
-          <div class="cardlet"><div class="t">보안관제 · SIEM</div><p>Splunk SPL·Lookup·대시보드로 관제 화면 구성, 반복 오탐은 규칙 변경 없이 검색 단계 Lookup으로 처리. NAC 이벤트는 IP·MAC 이력과 함께 추적. 안랩 SOAR 수동 상황등록 체계 구성, EML 플레이북 구현·시험 완료(운영 적용 전).</p></div>
-          <div class="cardlet"><div class="t">네트워크·서버 운영</div><p>Cisco·H3C·HP·Juniper에서 VLAN·ACL·라우팅 설정·운영. OSPF 장애·L2 루핑·VLAN 오류가 겹친 상황을 원인까지 추적해 복구. Solaris·CentOS 운영, JEUS JVM 모니터링 구성, 시스템 파일 삭제 장애를 백업으로 복원.</p></div>
-          <div class="cardlet"><div class="t">취약점 점검</div><p>위험도·업무영향 기준 분류 → 연간 점검계획·담당부서 협의 → 약 1년 후 공식 이행점검으로 해소 확인. 망분리로 외부 도구를 못 쓰는 Log4Shell 대응은 내부 점검 스크립트를 직접 작성. 단말 100대 패치 누락률 50%→10%.</p></div>
-        </div>
+    </div>
+
+    <div class="sub reveal">
+      <div class="grid3">
+        <div class="cardlet" style="--d:.04s"><div class="t">보안관제 · SIEM</div><p>Splunk SPL·Lookup·대시보드로 관제 화면 구성, 반복 오탐은 규칙 변경 없이 검색 단계 Lookup으로 처리. NAC 이벤트는 IP·MAC 이력과 함께 추적. 안랩 SOAR 수동 상황등록 체계 구성, EML 플레이북 구현·시험 완료(운영 적용 전).</p></div>
+        <div class="cardlet" style="--d:.1s"><div class="t">네트워크·서버 운영</div><p>Cisco·H3C·HP·Juniper에서 VLAN·ACL·라우팅 설정·운영. OSPF 장애·L2 루핑·VLAN 오류가 겹친 상황을 원인까지 추적해 복구. Solaris·CentOS 운영, JEUS JVM 모니터링 구성, 시스템 파일 삭제 장애를 백업으로 복원.</p></div>
+        <div class="cardlet" style="--d:.16s"><div class="t">책임 있는 완결</div><p>망분리로 외부 점검 도구를 못 쓰는 Log4Shell 대응은 내부 점검 스크립트를 직접 작성해 2일 내 조치. 단말 100대 패치 누락률 50%→10%.</p></div>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 
-<!-- ============ OTHER PROJECTS ============ -->
+<!-- ============ OTHER PROJECTS (repo-backed only) ============ -->
 <section class="alt" id="other">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">More</p>
-      <h2>그 외 프로젝트</h2>
+      <h2>그 외 분석</h2>
+      <p>공개 저장소로 근거가 남아 있는 분석들.</p>
     </div>
-    <div class="other">
-      <div class="row"><span class="nm">cce2026 Reversing</span><span class="ds">CCE 2026 리버싱 — bugparade(XOR) · ghostpage(JIT symbolic inversion) write-up</span><span class="dt">2026.09</span></div>
-      <div class="row"><span class="nm">서버 시간 웹서비스</span><span class="ds">네트워크 지연시간을 반영한 서버 시간 표시 — IT 프로젝트 공모전 장려상</span><span class="dt">2026.01</span></div>
-      <div class="row"><span class="nm">홈서버 학습공동체</span><span class="ds">FIREBAT N100 홈서버 구성 · k3s 실습 — 최우수상</span><span class="dt">2025.09–12</span></div>
-      <div class="row"><span class="nm">수어 번역기</span><span class="ds">기계학습 기반 수어 번역 — SW 공모전 금상</span><span class="dt">2023.08</span></div>
-      <div class="row"><span class="nm">Arduino 키오스크</span><span class="ds">Nextion LCD · Arduino 키오스크 — 창의적공학설계 전시회 장려상</span><span class="dt">2022.12</span></div>
+    <div class="other reveal">
+      <div class="row"><span class="nm">cce2026 Reversing</span><span class="ds">CCE 2026 리버싱 write-up — bugparade(XOR) · ghostpage(JIT symbolic inversion)</span><span class="dt">2026.09</span></div>
+      <div class="row"><span class="nm">YOASOBI 커널 분석</span><span class="ds">커널 CTF 문제 분석 — 분석·writeup 기록</span><span class="dt">2026.09</span></div>
+      <div class="row"><span class="nm">MAD Bugs 재현 랩</span><span class="ds">공개 CVE 재현 환경(qmail CVE-2026-41113 등) — Docker/QEMU</span><span class="dt">2026</span></div>
     </div>
   </div>
 </section>
@@ -404,27 +443,29 @@
 <!-- ============ METHOD ============ -->
 <section id="method">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">How I work</p>
-      <h2>분석 · 개발 방식</h2>
+      <h2>분석 · 개발 원칙</h2>
     </div>
-    <details class="acc"><summary>검증 범위를 분리해 기록</summary><div class="inner">정적 분석으로 짚은 것, 동적으로 재현한 것, 실제 제품·기기에서 확인한 것을 같은 결과로 묶지 않습니다. CTF 원격 결과와 격리된 QEMU 관찰, 실기기 영향을 각각 구분해 기술합니다.</div></details>
-    <details class="acc"><summary>정적 → 동적 → 원격 재현</summary><div class="inner">가설을 세우고 Ghidra로 정적 분석한 뒤 GDB/QEMU로 재현합니다. 로컬에서 되는 것과 원격 환경(타이밍·레이아웃)에서 되는 것을 각각 기록하고, 양쪽 모두 재현된 것만 성공으로 적습니다.</div></details>
-    <details class="acc"><summary>책임공개 준수</summary><div class="inner">공개 권한은 연구자가 아닌 프로그램·대회에 있다고 보고, 심사·패치 전에는 사건번호·제품/빌드 식별자·세부 취약점·PoC·증거 화면을 공개하지 않습니다.</div></details>
-    <details class="acc"><summary>재현 가능한 PoC · 테스트</summary><div class="inner">요구사항과 실패 조건을 먼저 정리하고, 구현 뒤에는 같은 입력을 다시 실행할 수 있도록 스크립트와 테스트, 근거 로그를 남깁니다. 모델·규칙을 바꿀 때는 개발에 쓴 자료와 새 검증 자료를 구분합니다.</div></details>
-    <details class="acc"><summary>스코프 · 민감정보 관리</summary><div class="inner">군 내부 정보, 실제 거래처 문서와 개인정보, 심사 중 식별 정보는 공개 자료에서 제외합니다. 리포트·도구 출력의 민감 값은 마스킹합니다.</div></details>
+    <div class="reveal">
+      <details class="acc"><summary>검증 범위를 분리해 기록</summary><div class="inner">정적 분석으로 짚은 것, 동적으로 재현한 것, 실제 제품·기기에서 확인한 것을 같은 결과로 묶지 않습니다. CTF 원격 결과와 격리된 QEMU 관찰, 실기기 영향을 각각 구분해 기술합니다.</div></details>
+      <details class="acc"><summary>정적 → 동적 → 원격 재현</summary><div class="inner">가설을 세우고 Ghidra로 정적 분석한 뒤 GDB/QEMU로 재현합니다. 로컬에서 되는 것과 원격 환경(타이밍·레이아웃)에서 되는 것을 각각 기록하고, 양쪽 모두 재현된 것만 성공으로 적습니다.</div></details>
+      <details class="acc"><summary>책임공개 준수</summary><div class="inner">공개 권한은 연구자가 아닌 프로그램·대회에 있다고 보고, 심사·패치 전에는 사건번호·제품/빌드 식별자·세부 취약점·PoC·증거 화면을 공개하지 않습니다.</div></details>
+      <details class="acc"><summary>재현 가능한 PoC · 테스트</summary><div class="inner">요구사항과 실패 조건을 먼저 정리하고, 구현 뒤에는 같은 입력을 다시 실행할 수 있도록 스크립트와 테스트, 근거 로그를 남깁니다. 모델·규칙을 바꿀 때는 개발에 쓴 자료와 새 검증 자료를 구분합니다.</div></details>
+      <details class="acc"><summary>스코프 · 민감정보 관리</summary><div class="inner">군 내부 정보, 실제 거래처 문서와 개인정보, 심사 중 식별 정보는 공개 자료에서 제외합니다. 리포트·도구 출력의 민감 값은 마스킹합니다.</div></details>
+    </div>
   </div>
 </section>
 
-<!-- ============ PROFILE / SKILLS / AWARDS ============ -->
+<!-- ============ PROFILE / SKILLS ============ -->
 <section class="alt" id="profile">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Profile</p>
       <h2>프로필</h2>
     </div>
     <div class="profile">
-      <div class="pcard">
+      <div class="pcard reveal">
         <h4>학력 · 활동</h4>
         <dl>
           <dt>학교</dt><dd>경남대학교</dd>
@@ -432,7 +473,7 @@
           <dt>관심 분야</dt><dd>Linux 커널 · eBPF · TEE · 부트로더 · VM · 펌웨어</dd>
         </dl>
       </div>
-      <div class="pcard">
+      <div class="pcard reveal" style="--d:.08s">
         <h4>경력 요약</h4>
         <dl>
           <dt>소속</dt><dd>대한민국 해군 (2020.09 – 2025.09)</dd>
@@ -446,11 +487,11 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Toolkit</p>
       <h2>기술 스택</h2>
     </div>
-    <div class="stackgrid">
+    <div class="stackgrid reveal">
       <div class="g">분석</div>
       <div><div class="chips">
         <span class="chip">Ghidra</span><span class="chip">GDB / pwndbg</span><span class="chip">QEMU / Renode</span>
@@ -464,7 +505,7 @@
       <div class="g">엔지니어링</div>
       <div><div class="chips">
         <span class="chip">Spring Boot</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
-        <span class="chip">Docker / k3s</span><span class="chip">CI/CD · Blue-Green</span><span class="chip">Next.js / TypeScript</span>
+        <span class="chip">Docker / k3s</span><span class="chip">CI/CD</span><span class="chip">Next.js / TypeScript</span>
       </div></div>
       <div class="g">운영</div>
       <div><div class="chips">
@@ -475,34 +516,31 @@
   </div>
 </section>
 
-<section id="awards">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Awards</p>
-      <h2>수상 내역</h2>
-    </div>
-    <ul class="awards">
-      <li><span class="d">2026.01</span><span>IT 프로젝트 공모전 장려상 — 네트워크 지연시간 반영 서버 시간 웹서비스</span></li>
-      <li><span class="d">2025.09–12</span><span>홈서버 학습공동체 최우수상 — FIREBAT N100 홈서버 구성 · k3s 실습</span></li>
-      <li><span class="d">2023.08</span><span>SW 공모전 금상 — 기계학습 기반 수어 번역기</span></li>
-      <li><span class="d">2022.12</span><span>창의적공학설계 전시회 장려상 — Nextion LCD · Arduino 키오스크</span></li>
-    </ul>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
-    <p class="disclosure">
+    <p class="disclosure reveal">
       분석·개발 저장소는 대부분 비공개이며 공개 GitHub 프로필만 연결합니다.
       제조사 심사 중인 분석의 식별 정보·재현 자료, 군 내부 정보, 실제 거래처 문서와 개인정보는 공개하지 않습니다.
       CTF 분석은 대회 규정과 원본 자료의 공개 가능 범위를 확인한 뒤 별도로 공개할 수 있습니다.
     </p>
-    <p>
+    <p class="reveal">
       <a href="https://github.com/moonnull">github.com/moonnull</a> &nbsp;·&nbsp;
       <a href="mailto:hl5uacjj@gmail.com">hl5uacjj@gmail.com</a>
     </p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (rm || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 
 </body>
 </html>
