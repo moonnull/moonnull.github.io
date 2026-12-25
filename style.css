@@ -326,3 +326,10 @@ nav.bar a.active{color:#fff;}
   border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
 .pcard dl dt:first-of-type{border-top:0;padding-top:4px;margin-top:0;}
 .pcard dl dd{margin:5px 0 0;font-size:14.5px;line-height:1.62;color:var(--body);}
+
+/* private repo links (evidence, public-later) */
+.metabox a.repo{color:var(--pa,var(--accent));font-weight:600;text-decoration:none;word-break:break-all;}
+.metabox a.repo:hover{text-decoration:underline;}
+.metabox .lock{display:block;margin-top:3px;font-size:11px;color:var(--muted);letter-spacing:.01em;font-weight:500;}
+.other .row a.repo{color:var(--accent);font-weight:600;text-decoration:none;}
+.other .row a.repo:hover{text-decoration:underline;}
