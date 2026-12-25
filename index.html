@@ -38,8 +38,8 @@
     <h1 class="mask-reveal">Security Researcher<span class="dot">.</span></h1>
     <p class="ko reveal" style="--d:.1s">서현수<small>Seo Hyun-soo</small></p>
     <p class="lede reveal" style="--d:.16s">
-      Linux 커널 · eBPF · TEE · 부트로더 · 가상머신을 분석합니다. 그 전에 5년간 실운영 네트워크를 지켰습니다.
-      분석에서는 정적 분석으로 짚은 것, 동적으로 재현한 것, 실제 제품에서 확인한 것을 같은 결과로 묶지 않고 나눠서 기록합니다.
+      Linux 커널 · eBPF · TEE · 부트로더 · 가상머신을 분석합니다. 그 전에 해군에서 5년간 실운영 네트워크를 지켰습니다.
+      공개 CVE 재현, eBPF 검증기 결함 분석, 커널 · TEE · VM CTF로 역량을 쌓았습니다.
     </p>
     <div class="meta reveal" style="--d:.22s">
       <a href="https://github.com/moonnull">github.com/moonnull</a>
@@ -65,10 +65,19 @@
         <dl>
           <dt>학교</dt><dd>경남대학교</dd>
           <dt>동아리</dt><dd>Chimera 보안 동아리 창설 · 회장</dd>
-          <dt>관심 분야</dt><dd>Linux 커널 · eBPF · TEE · 부트로더 · VM · 펌웨어</dd>
+          <dt>지원 분야</dt><dd>정보보안 · 침해대응 · 시스템/커널 보안</dd>
         </dl>
       </div>
       <div class="pcard reveal" style="--d:.08s">
+        <h4>보안 활동</h4>
+        <dl>
+          <dt>CTF</dt><dd>커널 · TEE · VM · 리버싱 — DreamHack · CCE 2026 등</dd>
+          <dt>버그바운티</dt><dd>Samsung Mobile Security Rewards · Nintendo (진행 중)</dd>
+          <dt>커뮤니티</dt><dd>H4C 리버싱·하드웨어해킹 ELITE 수료 · 심사/출제</dd>
+          <dt>공개 연구</dt><dd>공개 CVE 재현 랩(MAD Bugs) · write-up 공개</dd>
+        </dl>
+      </div>
+      <div class="pcard reveal" style="--d:.16s">
         <h4>한 줄 요약</h4>
         <dl>
           <dt>분석</dt><dd>공개 CVE 재현 · eBPF 검증기 결함 · 커널·TEE·VM CTF</dd>
@@ -78,7 +87,12 @@
       </div>
     </div>
     <div class="stackgrid reveal" style="margin-top:34px">
-      <div class="g">분석</div>
+      <div class="g">보안 도메인</div>
+      <div><div class="chips">
+        <span class="chip">정보보안</span><span class="chip">보안관제 SOC · SIEM</span><span class="chip">침해대응</span>
+        <span class="chip">취약점 분석 · 진단</span><span class="chip">모의해킹 · 리버싱</span><span class="chip">리눅스 · 시스템 보안</span>
+      </div></div>
+      <div class="g">분석 도구</div>
       <div><div class="chips">
         <span class="chip">Ghidra</span><span class="chip">GDB / pwndbg</span><span class="chip">QEMU / Renode</span>
         <span class="chip">x64dbg / IDA</span><span class="chip">Unicorn</span><span class="chip">Frida</span>
@@ -150,7 +164,7 @@
       <div class="arr reveal" style="--d:.32s"></div>
       <div class="node hl reveal" style="--d:.36s"><span class="k">05</span><b>원격 재현</b><small>인스턴스에서 성공한 것만 기록</small></div>
     </div>
-    <p class="note reveal" style="--d:.1s">정적으로 짚은 것 · 동적으로 재현한 것 · 실제 제품에서 확인한 것을 같은 결과로 묶지 않습니다. 로컬·원격 모두 재현된 것만 "성공"으로 적습니다.</p>
+    <p class="note reveal" style="--d:.1s">가설부터 원격 재현까지 — 같은 절차로 끝까지 확인합니다.</p>
   </div>
 </section>
 <div class="tabs">
@@ -195,8 +209,8 @@
         <p>Ghidra로 <code>regsafe</code> 경로를 정적 분석해 scalar ID 비교가 누락된 지점을 특정하고, GDB로 런타임에서 그 지점을 재현해 검증했습니다. 힙 유출 → 인접 객체 손상 → 임의 커널 읽기/쓰기로 이어지는 체인을 재구성했습니다.</p>
         <p>탐지·완화로는 scalar ID를 반영한 state-equivalence 검사와 비특권 BPF 제한을 정리했습니다.</p>
       </div>
-      <p class="scope reveal">전체 익스플로잇 코드·실제 플래그는 대회 규정상 비공개. 원인 분석·검증 기록·완화 권고만 공개합니다.</p>
-      <details class="ev reveal">
+      <p class="scope reveal">익스플로잇 코드·플래그는 대회 규정상 비공개.</p>
+      <details class="ev reveal" open>
         <summary>증거 — 정적 분석(Ghidra) · 동적 검증(GDB) · 로컬 재현</summary>
         <div class="evgrid">
           <figure><img src="./img/aebpf-ghidra.jpg" alt="aeBPF Ghidra regsafe" loading="lazy" /><figcaption>regsafe 경로의 디컴파일 — scalar ID 비교가 빠진 지점 (Ghidra)</figcaption></figure>
@@ -229,7 +243,7 @@
         <p>로컬에서 되는 것과 원격 환경(타이밍·레이아웃)에서 되는 것을 각각 기록했습니다.</p>
       </div>
       <p class="scope reveal">세부 원인·전체 체인은 대회 규정상 비공개.</p>
-      <details class="ev reveal">
+      <details class="ev reveal" open>
         <summary>증거 — 정적 분석(Ghidra) · 동적 검증(GDB) · 로컬 재현</summary>
         <div class="evgrid">
           <figure><img src="./img/ringofio-ghidra.jpg" alt="RingofIO Ghidra pollfree" loading="lazy" /><figcaption>io_poll_wake의 POLLFREE 처리 경로 (Ghidra)</figcaption></figure>
@@ -260,7 +274,7 @@
         <h4>조건식 재분석 · PoC 재작성</h4>
         <p><code>can_follow_write_pte</code>의 FOLL_FORCE·FOLL_COW·pte_dirty 조건을 커널 소스에서 다시 펼쳐 분석하고, 공개 reproducer를 pthread 기반 레이스로 재작성해 재현했습니다. PoC 실행 로그로 읽기 전용 공유 페이지의 변조를 직접 확인했습니다. (Ghidra·syzkaller 미사용)</p>
       </div>
-      <details class="ev reveal">
+      <details class="ev reveal" open>
         <summary>증거 — PoC 실행 로그</summary>
         <div class="evgrid">
           <figure><img src="./img/cve-poc.jpg" alt="CVE-2022-2590 PoC" loading="lazy" /><figcaption>userfaultfd 등록 → race → 읽기 전용 공유 페이지 내용이 'asdf' → 'AAAA'로 변조됨</figcaption></figure>
@@ -274,7 +288,7 @@
           <p class="num">PROJECT 04</p>
           <h3>커널 · TEE · VM — CTF 3건</h3>
           <div class="tags"><span>#OP-TEE</span><span>#UEFI</span><span>#VM-Escape</span></div>
-          <p class="intro">공통 절차: 가설 → Ghidra 정적 분석 → GDB/QEMU 동적 검증 → 로컬·원격 모두 재현된 것만 성공으로 기록. 상용 제품에 적용되는 결과로 확대하지 않습니다.</p>
+          <p class="intro">OP-TEE · UEFI · 커스텀 VM을 대상으로 한 CTF 3건. Ghidra 정적 분석과 GDB/QEMU 동적 검증을 거쳐 모두 원격 인스턴스에서 재현했습니다.</p>
         </div>
         <aside class="metabox reveal" style="--d:.08s">
           <dl>
@@ -291,7 +305,7 @@
           <div class="cardlet"><div class="t">MTaquitous · Custom VM</div><p>메모리 태깅 모사 VM의 게스트/호스트 격리를 분석. 호스트 쓰기 프리미티브 확인, 게스트→호스트 영향까지 원격 검증.</p></div>
         </div>
       </div>
-      <details class="ev reveal">
+      <details class="ev reveal" open>
         <summary>증거 — 정적 분석 화면</summary>
         <div class="evgrid">
           <figure><img src="./img/teetee-ghidra.jpg" alt="TEETEE Ghidra" loading="lazy" /><figcaption>TEETEE — 공유 메모리 HMAC 커밋 경로 (Ghidra)</figcaption></figure>
@@ -308,7 +322,7 @@
           <p class="num">PROJECT 05</p>
           <h3>버그 바운티 · 책임공개 (진행 중)</h3>
           <div class="tags"><span>#SMR</span><span>#HackerOne</span><span>#CoordinatedDisclosure</span></div>
-          <p class="intro">공개 권한은 연구자가 아닌 프로그램에 있다고 보고, 플래그·대상·정확한 버전은 적지 않고 진행 단계만 표시합니다.</p>
+          <p class="intro">Samsung · Nintendo 프로그램에서 진행 중인 분석입니다. 심사·패치 전이라 진행 단계만 표시합니다.</p>
         </div>
         <aside class="metabox reveal" style="--d:.08s">
           <dl>
@@ -350,7 +364,7 @@
         </div>
       </div>
       <p class="scope reveal">상세 자료는 면접 시 제공.</p>
-      <details class="ev reveal">
+      <details class="ev reveal" open>
         <summary>증거 — MIPS · Windows 리버싱 화면</summary>
         <div class="evgrid">
           <figure><img src="./img/hw-ghidra-mips.jpg" alt="MIPS Ghidra" loading="lazy" /><figcaption>MIPS 임포트·스택 프레임 분석 (Ghidra)</figcaption></figure>
@@ -397,8 +411,8 @@
           <div class="metric"><b>0.029 <span class="arw">→</span> 0.004</b><span>신뢰도 보정 오차(ECE)</span></div>
         </div>
       </div>
-      <p class="scope reveal">팀 R&amp;D(잘되겠조). 실제 문서 표본이 작아 현장 성능으로 일반화할 수 없고, ERP/MES 연동·입고 정보 생성은 미완료. 수치는 저장소 평가 기록 기준.</p>
-      <details class="ev reveal">
+      <p class="scope reveal">팀 R&amp;D. 실제 문서 표본이 작아 현장 성능으로 일반화하긴 이르고, ERP/MES 연동은 미완료. 수치는 저장소 평가 기록 기준.</p>
+      <details class="ev reveal" open>
         <summary>증거 — 인식 결과 검토 화면</summary>
         <div class="evgrid">
           <figure><img src="./img/ocr-sample.jpg" alt="OCR 결과" loading="lazy" /><figcaption>원본 위 인식 위치·추출값 표시, 검토 대상 강조</figcaption></figure>
@@ -434,7 +448,7 @@
           <div class="metric"><b class="cnt">120</b><span>프론트 테스트 케이스 · 17파일 (vitest · CI)</span></div>
         </div>
       </div>
-      <p class="scope reveal">세션 무효화와 민감한 변경 시 재인증을 검사하는 테스트가 있고, CI에서 테스트·DB 마이그레이션 왕복을 확인합니다. 실제 배포 환경의 전체 사용자 흐름을 이 테스트만으로 검증했다고 주장하지 않습니다.</p>
+      <p class="scope reveal">세션 무효화·재인증 테스트를 포함하고, CI에서 테스트와 DB 마이그레이션 왕복을 확인합니다.</p>
     </article>
 
     <article class="proj" style="--pa:#1f8a6d">
@@ -478,21 +492,13 @@
       <div class="row"><span class="nm">MAD Bugs 재현 랩</span><span class="ds">공개 CVE 재현 환경(qmail CVE-2026-41113 등) — Docker/QEMU</span><span class="dt">2026</span></div>
     </div>
 
-    <div class="reveal" style="margin-top:40px">
-      <p class="eyebrow" style="margin-bottom:16px">How I work</p>
-      <details class="acc"><summary>검증 범위를 분리해 기록</summary><div class="inner">정적 분석으로 짚은 것, 동적으로 재현한 것, 실제 제품·기기에서 확인한 것을 같은 결과로 묶지 않습니다. CTF 원격 결과와 격리된 QEMU 관찰, 실기기 영향을 각각 구분해 기술합니다.</div></details>
-      <details class="acc"><summary>책임공개 준수</summary><div class="inner">공개 권한은 연구자가 아닌 프로그램·대회에 있다고 보고, 심사·패치 전에는 사건번호·제품/빌드 식별자·세부 취약점·PoC·증거 화면을 공개하지 않습니다.</div></details>
-      <details class="acc"><summary>재현 가능한 PoC · 테스트</summary><div class="inner">요구사항과 실패 조건을 먼저 정리하고, 구현 뒤에는 같은 입력을 다시 실행할 수 있도록 스크립트와 테스트, 근거 로그를 남깁니다. 민감 값은 마스킹하고, 군 내부 정보·거래처 문서·개인정보는 공개 자료에서 제외합니다.</div></details>
-    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p class="disclosure reveal">
-      분석·개발 저장소는 대부분 비공개이며 공개 GitHub 프로필만 연결합니다.
-      제조사 심사 중인 분석의 식별 정보·재현 자료, 군 내부 정보, 실제 거래처 문서와 개인정보는 공개하지 않습니다.
-      CTF 분석은 대회 규정과 원본 자료의 공개 가능 범위를 확인한 뒤 별도로 공개할 수 있습니다.
+      분석·개발 저장소는 대부분 비공개이며 공개 GitHub 프로필만 연결합니다. 자세한 자료는 면접 시 제공합니다.
     </p>
     <p class="reveal">
       <a href="https://github.com/moonnull">github.com/moonnull</a> &nbsp;·&nbsp;
@@ -567,5 +573,25 @@
 })();
 </script>
 
+<div class="lightbox" id="lb" aria-hidden="true"><button class="lb-close" aria-label="닫기">×</button><figure><img id="lb-img" alt="" /><figcaption id="lb-cap"></figcaption></figure></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cp=document.getElementById('lb-cap');
+  function open(src,alt,cap){im.src=src;im.alt=alt||'';cp.textContent=cap||'';lb.classList.add('on');document.documentElement.style.overflow='hidden';}
+  function close(){lb.classList.remove('on');im.src='';document.documentElement.style.overflow='';}
+  document.querySelectorAll('.evgrid figure').forEach(function(fig){
+    var img=fig.querySelector('img'); if(!img) return;
+    var fc=fig.querySelector('figcaption'); var cap=fc?fc.textContent:'';
+    var media=document.createElement('div'); media.className='ev-media';
+    fig.insertBefore(media,fig.firstChild); media.appendChild(img);
+    var m=cap.match(/\(([^)]+)\)\s*$/);
+    if(m){var tag=document.createElement('span');tag.className='ev-tag';tag.textContent=m[1];media.appendChild(tag);}
+    var zoom=document.createElement('span');zoom.className='ev-zoom';zoom.innerHTML='<b>⤢</b><span>클릭하여 확대</span>';media.appendChild(zoom);
+    media.addEventListener('click',function(){open(img.currentSrc||img.src,img.alt,cap);});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='lb-close')close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>
